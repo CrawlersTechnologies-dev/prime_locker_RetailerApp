@@ -1,0 +1,45 @@
+name: prime_locker_retailer
+description: Prime Locker Pro — Retailer app
+publish_to: 'none'
+version: 2.17.3+71
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:    # App UI in English + 7 Indian languages
+    sdk: flutter
+  intl: ^0.20.2             # Localization message formatting (matches flutter_localizations SDK pin)
+  google_fonts: ^6.1.0      # Poppins, as in the designs
+  qr_flutter: ^4.1.0        # Enrolment QR (R-09)
+  url_launcher: ^6.2.5      # Call, WhatsApp, directions
+  font_awesome_flutter: ^10.7.0  # App icons in Apps lock (WhatsApp, Instagram…)
+  http: ^1.2.1                # Prime Locker backend API
+  shared_preferences: ^2.2.3  # Keeps the sign-in token between app starts
+  mobile_scanner: ^5.2.3      # Scan the IMEI barcode on the box / *#06# screen
+  image_picker: ^1.1.2        # Customer photo and lock-screen wallpaper
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1   # Generates the Android/iOS launcher icons
+
+# Run once after changing the icon:  dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#071735"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  generate: true            # Generates AppLocalizations from lib/l10n/*.arb
+  assets:
+    - assets/images/
+    - assets/icon/
